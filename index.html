@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ספר השמות והאותיות · The Book of Names &amp; Letters</title>
+    <meta name="description" content="משחק תפקידים טקטי שבו צירופי שורשים עבריים משנים את העולם." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main id="app">
+      <div id="stage">
+        <canvas id="world" aria-label="מפת המשחק"></canvas>
+        <div id="topbar">
+          <button id="btn-book" class="btn small" data-action="lexicon"></button>
+          <button id="btn-lang" class="btn small" data-action="lang"></button>
+        </div>
+        <div id="overlay" aria-live="polite"></div>
+      </div>
+
+      <footer id="bar">
+        <section class="panel slate" aria-labelledby="slate-title">
+          <h3 id="slate-title" class="visually-hidden"></h3>
+          <div id="slate-letters"></div>
+        </section>
+        <section class="panel context" id="context" aria-live="polite"></section>
+        <section class="panel status">
+          <canvas id="portrait" width="66" height="66" aria-hidden="true"></canvas>
+          <div class="stats">
+            <div id="hero-name" class="hero-name"></div>
+            <div id="lv" class="lv"></div>
+            <div class="meter">
+              <span class="label">HP</span>
+              <span class="track"><span id="hp-bar" class="fill hp"></span></span>
+              <span id="hp-text" class="num"></span>
+            </div>
+            <div class="meter">
+              <span class="label">SP</span>
+              <span class="track"><span id="sp-bar" class="fill sp"></span></span>
+              <span id="sp-text" class="num"></span>
+            </div>
+          </div>
+        </section>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
