@@ -79,7 +79,10 @@ export class Game {
 
   // --- state machine
   mode: Mode = 'PROLOGUE';
-  prologuePage = 0;
+  /** -1 = title screen, 0..3 = the four acts of the opening scene */
+  prologuePage = -1;
+  /** game time at which the current act started */
+  pageStartedAt = 0;
   castFrom: 'EXPLORATION' | 'TACTICAL_COMBAT' = 'EXPLORATION';
   lexiconReturn: Mode = 'EXPLORATION';
   compose: string[] = [];
@@ -168,9 +171,14 @@ export class Game {
   // Prologue
   // ---------------------------------------------------------------------------
 
+  get sceneTime(): number {
+    return this.time - this.pageStartedAt;
+  }
+
   nextProloguePage(): void {
     if (this.prologuePage < 3) {
       this.prologuePage++;
+      this.pageStartedAt = this.time;
       this.touch();
     } else {
       this.beginJourney();

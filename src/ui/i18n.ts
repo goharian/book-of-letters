@@ -41,6 +41,15 @@ const HE: Table = {
   'ui.lostText': 'הגולם הכריע אותך. נשום/נשמי עמוק — וקרא/י את כוונות האויב על הרצפה.',
 
   // ---- Prologue (GDD §2.2)
+  'pro.title': 'ספר השמות והאותיות',
+  'pro.subtitle': 'פרק 1 · למרגלות ההר',
+  'pro.sound': 'מומלץ לשחק עם צליל',
+  'pro.context': 'לפני שבצלאל יצא לדרך — כך התנפץ העולם.',
+  'pro.controls': 'המשך: Enter או רווח · דילוג על הפתיחה: Esc · צליל: 🔊',
+  'ui.start': 'התחל',
+  'ui.begin': 'צא לדרך',
+  'ui.soundOn': 'הפעל צליל',
+  'ui.soundOff': 'השתק',
   'pro.1.title': 'מערכה 1 · טירוף העגל',
   'pro.1.text':
     'לילה חם למרגלות הר סיני. המון העם מקיף במעגלים סוערים את עגל הזהב. בצלאל בן ה-13 ניצב בשולי המחנה, אוחז בכנף בגדו של סבו, חוּר.',
@@ -161,6 +170,15 @@ const EN: Table = {
   'ui.lostTitle': 'Bezalel has fallen',
   'ui.lostText': 'The golem overpowered you. Breathe — and read the enemy’s intent on the floor.',
 
+  'pro.title': 'The Book of Names & Letters',
+  'pro.subtitle': 'Chapter 1 · At the Foot of the Mountain',
+  'pro.sound': 'Best played with sound on',
+  'pro.context': 'Before Bezalel set out — this is how the world shattered.',
+  'pro.controls': 'Enter / Space: continue · Esc: skip the opening · 🔊: sound',
+  'ui.start': 'Start',
+  'ui.begin': 'Set out',
+  'ui.soundOn': 'Sound on',
+  'ui.soundOff': 'Mute',
   'pro.1.title': 'Act 1 · The Madness of the Calf',
   'pro.1.text':
     'A hot night at the foot of Mount Sinai. The crowd circles the golden calf. Thirteen-year-old Bezalel stands at the edge of the camp, holding the hem of his grandfather Hur’s robe.',

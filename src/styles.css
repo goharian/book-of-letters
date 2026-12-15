@@ -414,7 +414,6 @@ body {
 .dots {
   display: flex;
   gap: 0.5cqw;
-  margin-bottom: 1cqw;
 }
 .dot {
   width: 0.7cqw;
@@ -496,4 +495,74 @@ body {
   height: 1px;
   overflow: hidden;
   clip: rect(0 0 0 0);
+}
+
+/* ---------- opening scene ---------- */
+.card.title-card {
+  text-align: center;
+  background: linear-gradient(rgba(29, 58, 90, 0.92), rgba(18, 30, 50, 0.92));
+  color: #fff4d0;
+  border-color: var(--gold);
+  outline-color: rgba(244, 196, 78, 0.4);
+}
+.title-card h1 {
+  margin: 0 0 0.6cqw;
+  font: 900 4.4cqw/1.1 var(--letter-font);
+  color: var(--gold);
+  text-shadow: 0 0 1.5cqw rgba(244, 196, 78, 0.6);
+}
+.title-card .subtitle {
+  font-size: 1.8cqw;
+}
+.title-card .note {
+  font: 600 1.15cqw var(--ui-font);
+  color: #bfd7ea;
+}
+.title-card .actions {
+  justify-content: center;
+}
+.btn.big {
+  font-size: 1.8cqw;
+  padding: 0.6cqw 3cqw;
+}
+#overlay.scene {
+  place-items: end center;
+  background: linear-gradient(transparent 55%, rgba(8, 10, 20, 0.55));
+  padding-bottom: 1.2cqw;
+}
+.card.caption {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  max-width: 88cqw;
+  width: 88cqw;
+  padding: 0.8cqw 1.6cqw;
+  background: rgba(14, 22, 40, 0.78);
+  color: #fff4d0;
+  border: 0.16cqw solid rgba(244, 196, 78, 0.7);
+  outline: none;
+  box-shadow: none;
+}
+.card.caption .txt {
+  flex: 1;
+}
+.card.caption h2 {
+  margin: 0 0 0.2cqw;
+  font-size: 1.5cqw;
+  color: var(--gold);
+}
+.card.caption p {
+  margin: 0 0 0.4cqw;
+  font-size: 1.3cqw;
+  line-height: 1.4;
+}
+.card.caption .actions {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5cqw;
+  margin: 0;
+}
+.card.caption .dots {
+  display: flex;
+  gap: 0.5cqw;
 }

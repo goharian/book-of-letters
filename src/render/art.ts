@@ -304,12 +304,12 @@ export function tileArt(ch: TileChar, ctxInfo: TileContext, frame: number): HTML
 // Character sprites (pixel strings)
 // ---------------------------------------------------------------------------
 
-const BEZALEL_COLORS: Record<string, string> = {
+export const BEZALEL_COLORS: Record<string, string> = {
   o: '#2A1A12', h: '#3B2416', s: '#C98A5E', S: '#A86E48', e: '#1E140E', t: '#E6D3A8',
   T: '#C4AE80', b: '#2B547E', l: '#6B3F24', f: '#5A3A22', k: '#8A5A32',
 };
 
-const BEZALEL = [
+export const BEZALEL = [
   '......oooo......',
   '.....ohhhho.....',
   '....ohhhhhho....',
@@ -352,7 +352,7 @@ const GOLEM = [
   '..oooooooooooooo',
 ];
 
-function spriteCanvas(rows: readonly string[], colors: Record<string, string>): HTMLCanvasElement {
+export function spriteCanvas(rows: readonly string[], colors: Record<string, string>): HTMLCanvasElement {
   const w = Math.max(...rows.map((r) => r.length));
   const [c, ctx] = canvas(w, rows.length);
   rows.forEach((row, y) => {

@@ -3,6 +3,7 @@ import { isStaggered, telegraphTiles, type Pos } from '../core/combat';
 import { displayWord, toDisplay, translit } from '../core/hebrew';
 import { ARENA, CAVE, GOLEM_START, MAP_H, MAP_W } from '../data/map';
 import type { Game } from '../game/game';
+import { drawPrologue } from './prologue';
 import {
   TILE, drawEmptySlot, drawLetterTile, drawObstacle, getSprites, hash, tileArt, type TileContext,
 } from './art';
@@ -18,6 +19,8 @@ export class Renderer {
   /** the visible canvas: world layer + letters and effects in full colour */
   private out: CanvasRenderingContext2D;
   private layer: HTMLCanvasElement;
+  private goldLayer: HTMLCanvasElement;
+  private goldCtx: CanvasRenderingContext2D;
   cam = { x: 0, y: 0 };
 
   constructor(canvas: HTMLCanvasElement, private game: Game) {
@@ -30,6 +33,10 @@ export class Renderer {
     this.layer.height = VIEW_H;
     this.ctx = this.layer.getContext('2d')!;
     this.ctx.imageSmoothingEnabled = false;
+    this.goldLayer = document.createElement('canvas');
+    this.goldLayer.width = VIEW_W;
+    this.goldLayer.height = VIEW_H;
+    this.goldCtx = this.goldLayer.getContext('2d')!;
     const g = game;
     this.cam.x = this.targetCam(g).x;
     this.cam.y = this.targetCam(g).y;
@@ -58,6 +65,11 @@ export class Renderer {
     this.cam.x += (target.x - this.cam.x) * k;
     this.cam.y += (target.y - this.cam.y) * k;
 
+    if (g.mode === 'PROLOGUE') {
+      this.renderPrologue();
+      return;
+    }
+
     const shake = g.fx.shake;
     const ox = Math.round(-this.cam.x + (shake ? (Math.random() - 0.5) * shake : 0));
     const oy = Math.round(-this.cam.y + (shake ? (Math.random() - 0.5) * shake : 0));
@@ -78,7 +90,7 @@ export class Renderer {
     // 2. The world regains its colour as letters return (prologue, act 3).
     //    The letters themselves always stay gold, so they are drawn after the filter.
     const out = this.out;
-    const sat = g.mode === 'PROLOGUE' ? 0.15 : 0.25 + 0.75 * g.colorRestored;
+    const sat = 0.25 + 0.75 * g.colorRestored;
     out.filter = sat < 0.99 ? `saturate(${sat.toFixed(2)})` : 'none';
     out.drawImage(this.layer, 0, 0);
     out.filter = 'none';
@@ -93,7 +105,32 @@ export class Renderer {
     out.restore();
 
     g.fx.drawScreen(out, VIEW_W, VIEW_H);
-    if (g.mode === 'PROLOGUE') this.drawPrologueSky(out);
+  }
+
+  /** The opening scene: a world layer that loses its colour, and golden letters on top. */
+  private renderPrologue(): void {
+    const g = this.game;
+    const out = this.out;
+    const gold = this.goldCtx;
+    gold.clearRect(0, 0, VIEW_W, VIEW_H);
+    // The title screen shows act 1 behind the title card.
+    const act = Math.max(0, g.prologuePage);
+    const t = g.prologuePage < 0 ? g.time : g.sceneTime;
+    const f = drawPrologue(this.ctx, gold, act, t);
+    const sx = f.shake ? (Math.random() - 0.5) * f.shake : 0;
+    const sy = f.shake ? (Math.random() - 0.5) * f.shake : 0;
+    out.fillStyle = '#000';
+    out.fillRect(0, 0, VIEW_W, VIEW_H);
+    out.filter = f.saturation < 0.99 ? `saturate(${f.saturation.toFixed(2)})` : 'none';
+    out.drawImage(this.layer, sx, sy);
+    out.filter = 'none';
+    out.drawImage(this.goldLayer, sx, sy);
+    if (f.flash) {
+      out.globalAlpha = f.flash.alpha;
+      out.fillStyle = f.flash.color;
+      out.fillRect(0, 0, VIEW_W, VIEW_H);
+      out.globalAlpha = 1;
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -412,19 +449,5 @@ export class Renderer {
     ctx.restore();
   }
 
-  /** Golden letters drifting over a darkened world while the prologue cards play. */
-  private drawPrologueSky(ctx: CanvasRenderingContext2D): void {
-    const g = this.game;
-    ctx.fillStyle = 'rgba(10,14,30,0.72)';
-    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
-    const letters = 'אבגדהוזחטיכלמנסעפצקרשת';
-    for (let i = 0; i < letters.length; i++) {
-      const t = g.time * 0.15 + i * 0.37;
-      const x = ((hash(i, 1) * VIEW_W + t * 60 * (hash(i, 2) - 0.5)) % VIEW_W + VIEW_W) % VIEW_W;
-      const y = (((hash(i, 3) * VIEW_H - t * 25) % VIEW_H) + VIEW_H) % VIEW_H;
-      ctx.globalAlpha = 0.35 + 0.35 * Math.sin(g.time * 2 + i);
-      drawLetterTile(ctx, letters[i], x, y, 22, { glow: 14 });
-    }
-    ctx.globalAlpha = 1;
-  }
+
 }
